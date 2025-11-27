@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DBHOST=db
+      - DBUSER=postgres
+      - DBPASSWORD=postgres
+      - DB=opengate
+      - JWT_SECRET=corinthianscampeãodoscampeões
+    depends_on:
+      - db
+    networks:
+      - opengate-network
+
+  db:
+    image: postgres:14
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=opengate
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - opengate-network
+
+networks:
+  opengate-network:
+
+
+volumes:
+  postgres_data:
